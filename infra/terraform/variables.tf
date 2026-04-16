@@ -15,5 +15,5 @@ variable "admin_username" {
 }
 
 variable "repo_url" {
-  default = "https://github.com/ВАШ_ЛОГІН/ВАШ_РЕПОЗИТОРІЙ.git"
+  default = "https://github.com/olena-novosad/open-data-ai-analytics-terraform.git"
 }
