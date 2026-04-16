@@ -6,24 +6,19 @@ packages:
   - curl
 
 runcmd:
-  # 1. Встановлення Docker
   - curl -fsSL https://get.docker.com -o get-docker.sh
   - sh get-docker.sh
   - systemctl enable --now docker
-  # нове
   - systemctl start docker
-  # 2. Встановлення Docker Compose Plugin
   - mkdir -p /usr/local/lib/docker/cli-plugins/
   - curl -SL https://github.com/docker/compose/releases/download/v2.20.2/docker-compose-linux-x86_64 -o /usr/local/lib/docker/cli-plugins/docker-compose
   - chmod +x /usr/local/lib/docker/cli-plugins/docker-compose
   - docker --version
   - docker compose version
 
-  # 3. Клонування проекту (спочатку створюємо папку, потім клонуємо)
   - mkdir -p /app
   - git clone ${repo_url} /app
 
-  # 4. Створення .env після клонування
   - |
     cat > /app/docker/.env <<EOF
     POSTGRES_DB=analytics_db
@@ -34,5 +29,4 @@ runcmd:
     WEB_PORT=80
     EOF
 
-  # 5. Запуск (тільки після того, як файли вже на місці)
   - cd /app/docker && docker compose up -d

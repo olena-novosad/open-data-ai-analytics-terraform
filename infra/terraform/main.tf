@@ -96,7 +96,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
 
   admin_ssh_key {
     username   = var.admin_username
-    public_key = file("~/.ssh/id_rsa.pub") # Cloud Shell має ключ за замовчуванням
+    public_key = file(pathexpand("~/.ssh/id_rsa.pub")) # Cloud Shell має ключ за замовчуванням
   }
 
   os_disk {
